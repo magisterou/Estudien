@@ -16,6 +16,8 @@ $cata = [
     ["title" => "Silksong", "genero" => "Metroidvania", "price" => 20],
     ["title" => "GTA V", "genero" => "Accion", "price" => 30]
 ];
+$user = "admin";
+$pass = "123";
 ?>
 
 <!DOCTYPE html>
@@ -100,22 +102,22 @@ $cata = [
 
         <label for=usuario> Nombre : </label>
         <input type="text" name="nombre" placeholder="Ingrese su nombre">
+        <br>
+        <label for=clave> clave : </label>
+        <input type="password" name="clave" placeholder="Ingrese su clave">
         <input type="submit" value="enviar">
+
+
     </form>
-
-    <?php if (isset($_POST['nombre'])): ?>
-        <?php $Nam = $_POST['nombre']; ?>
-        <p>Nombre: <?= $Nam ?></p>
+    <?php if (isset($_POST['nombre']) && isset($_POST['clave'])): ?>
+        <?php $Nam = $_POST['nombre'] ?>
+        <?php $Clav = $_POST['clave'] ?>
+        <?php if ($Nam == $user && $Clav == $pass): ?>
+            <h1>Bienvenido <?= $Nam ?> </h1>
+        <?php else: ?>
+            <h1>Usuario o contraseña incorrecta</h1>
+        <?php endif; ?>
     <?php endif; ?>
-
-    //Nada que hacer aqui //
-    <h1> cambios </h1>
-
-
-
-
-
-
 
 
 </body>
