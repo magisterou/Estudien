@@ -1,0 +1,44 @@
+body {
+ background-color: rgb(0, 0, 0); 
+ color:white;
+}
+
+
+h1 {
+ font-size: 30 rem;
+ color:aqua;
+ text-align: center;
+
+}
+
+.gojo {
+    width: 200px;
+    border-radius: 50%;
+    text-align:center;
+}
+
+.bad {
+    text-align:center;
+    color:red;
+    font-size: 100px;
+}
+
+.good {
+    text-align:center;
+    color:green;
+    font-size: 100px;
+}
+
+.reg {
+    text-align:center;
+    color:yellow;
+    font-size: 100px;
+}
+
+.tabla{
+    margin: 0 auto;
+    width: 10%;
+    color:aqua;
+    border: 2px solid red;
+    margin-top: -80px;
+}
