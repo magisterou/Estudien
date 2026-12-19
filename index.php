@@ -118,6 +118,44 @@ $pass = "123";
             <h1>Usuario o contraseña incorrecta</h1>
         <?php endif; ?>
     <?php endif; ?>
+    <br>
+    <hr> <br>
+
+
+    <form action=index.php method="POST">
+
+        <label for=account> Cuenta : </label>
+        <input type="text" name="account" placeholder="Ingrese su cuenta">
+        <br>
+        <label for=mont> Monto : </label>
+        <input type="number" name="mont" placeholder="Ingrese su monto">
+        <br>
+        <label for=cupon> Cupon : </label>
+        <input type="text" name="cupon" placeholder="Ingrese su cupon">
+        <input type="submit" value="enviar">
+    </form>
+
+    <?php if (isset($_POST['account']) && isset($_POST['mont']) && isset($_POST['cupon'])): ?>
+        <?php $mont = $_POST['mont'];
+        $cupon = $_POST['cupon'];
+        if ($mont > 100 && $cupon == "DESCUENTO10"): ?>
+            <h1>Su monto es mayor a 100 aplica para el descuento</h1>
+            <?php $mont = $mont * 0.8; ?>
+            <h1>Su monto con descuento es <?= $mont ?> </h1>
+        <?php elseif ($mont > 100 && $cupon != "DESCUENTO10"): ?>
+            <h1>Su monto es mayor a 100 pero no aplica para el descuento</h1>
+            <?php $mont = $mont * 0.9; ?>
+        <?php else: ?>
+            <h1>Su monto es menor a 100 no aplica para el descuento y no se aplica ningún descuento</h1>
+        <?php endif; ?>
+
+        <?php if (isset($mont)): ?>
+            <h1> Client: <?= $_POST['account'] ?> </h1>
+            <h1> Monto original: <?= $_POST['mont'] ?> </h1>
+            <h1> Monto final: <?= $mont ?> </h1>
+        <?php endif; ?>
+    <?php endif; ?>
+
 
 
 </body>
